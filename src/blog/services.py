@@ -1,13 +1,11 @@
-from uuid import uuid4
-
 import pytest
 from fastapi import HTTPException
 
-from blog.domains import  User as UserDomain, Basket as BasketDomain, Manager as ManagerDomain
-from blog.models import Item as ItemModel, Basket as BasketModel, User as UserModel
-from blog.schemas import (OrderModel, ItemBasketDeleteModel,
+from blog.schemas import (ItemBasketDeleteModel, User as UserDomain,
                           RepresentBasketModel, FullUser,
-                          ParamsUserModel, ChangeItemModel, AddItemModel, Item as ItemDomain, ItemWithoutID, )
+                          ParamsUserModel, ChangeItemModel, ItemWithoutID, Item, Basket, BasketItem, Manager)
+
+
 # pre-commit run --files src/blog/services.py
 
 
@@ -17,11 +15,11 @@ class ItemService:
         self.items_repository = items_repository
 
     @pytest.mark.done
-    def get_items(self, filters) -> list[ItemModel]:
+    def get_items(self, filters) -> list[Item]:
         return self.items_repository.get_all(filters)
 
     @pytest.mark.done
-    def create_item(self, data:ItemWithoutID):
+    def create_item(self, data: ItemWithoutID):
         self.items_repository.create(data=data)
 
     @pytest.mark.done
@@ -39,7 +37,7 @@ class BasketService:
         self.baskets_repository = baskets_repository
 
     @pytest.mark.done
-    def get_baskets(self, filters: dict) -> BasketModel:
+    def get_baskets(self, filters: dict) -> list[Basket]:
 
         baskets = self.baskets_repository.get_all(filters=filters)
         return baskets
@@ -51,7 +49,7 @@ class BasketService:
         if not basket:
             raise HTTPException(status_code=404, detail="Basket not found")
 
-        new_basket = self.baskets_repository.add_item(AddItemModel(basket_id=basket_id, item_id=item_id, count=count))
+        new_basket = self.baskets_repository.add_item(BasketItem(basket_id=basket_id, item_id=item_id, count=count))
         return new_basket
 
     @pytest.mark.done
@@ -67,7 +65,7 @@ class BasketService:
     def delete_basket(self, basket_id: str) -> None:
         self.baskets_repository.delete(basket_id)
 
-    def get_basket(self, basket_id: str) -> BasketDomain | None:
+    def get_basket(self, basket_id: str) -> Basket | None:
         basket = self.baskets_repository.get(basket_id)
         return basket
 
@@ -84,22 +82,18 @@ class BasketService:
         self.baskets_repository.create()
 
 
-
-
-
-
 # --USERS--
 class UserService:
     def __init__(self, users_repository):
         self.users_repository = users_repository
 
     @pytest.mark.done
-    def register(self, email: str) :
+    def register(self, email: str):
         data = UserDomain(email=email)
         self.users_repository.create(obj=data)
 
     @pytest.mark.done
-    def get_users(self, filters) ->list[FullUser]:
+    def get_users(self, filters) -> list[FullUser]:
         return self.users_repository.get_all(filters=filters)
 
     @pytest.mark.done
@@ -110,10 +104,11 @@ class UserService:
             return None
         return UserDomain(email=current_user[0].email)
 
+
 class ManagerService:
     def __init__(self, managers_repository) -> None:
         self.managers_repository = managers_repository
 
     @pytest.mark.done
-    def add_manager(self, manager: ManagerDomain) -> None:
+    def add_manager(self, manager: Manager) -> None:
         self.managers_repository.create(data=manager)

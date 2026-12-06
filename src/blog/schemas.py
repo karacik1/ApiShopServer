@@ -61,11 +61,14 @@ class ChangeItemModel(StrictBaseModel):
 class GetBasketsModel(StrictBaseModel):
     baskets: list[Basket]
 
+class Basket(StrictBaseModel):
+    id: str
+    items: list[BasketItem]
 
-class AddItemModel(StrictBaseModel):
-    basket_id: str
-    item_id: str
-    count: int
+# class AddItemModel(StrictBaseModel):
+#     basket_id: str
+#     item_id: str
+#     count: int
 
 
 class RepresentBasketModel(StrictBaseModel):
@@ -77,11 +80,15 @@ class BasketRepresentItem(StrictBaseModel):
     item_id: str
     count: int
 
+class BasketItem(StrictBaseModel):
+    basket_id: str
+    item_id: str
+    count: int
+
 
 class ItemBasketDeleteModel(StrictBaseModel):
     basket_id: str
     item_id: str
-
 
 # __register__
 
@@ -102,7 +109,7 @@ class ErrorModel(StrictBaseModel):
     detail: str
 
 
-class NewManager(StrictBaseModel):
+class Manager(StrictBaseModel):
     user_id: str
     username: str
     password: str
@@ -110,7 +117,7 @@ class NewManager(StrictBaseModel):
 
 
 class GetUsersModel(StrictBaseModel):
-    users: list[User | Manager]
+    users: list[FullUser]
 
 
 class OrderModel(StrictBaseModel):

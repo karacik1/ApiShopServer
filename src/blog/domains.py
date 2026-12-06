@@ -7,12 +7,12 @@ from dataclasses import dataclass, field
 #     email: str
 
 
-@dataclass
-class Manager:
-    user_id: str
-    username: str
-    password: str
-    is_admin: bool
+# @dataclass
+# class Manager:
+#     user_id: str
+#     username: str
+#     password: str
+#     is_admin: bool
 
 # @dataclass
 # class Item:
@@ -23,16 +23,16 @@ class Manager:
 
 
 
-@dataclass
-class BasketItem:
+# @dataclass
+# class BasketItem:
+#
+#     basket_id: str
+#     item_id: str
+#     count: int
 
-    basket_id: str
-    item_id: str
-    count: int
 
 
-
-@dataclass
-class Basket:
-    id: str
-    items: list[BasketItem] = field(default_factory=list)
+# @dataclass
+# class Basket:
+#     id: str
+#     items: list[BasketItem] = field(default_factory=list)

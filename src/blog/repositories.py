@@ -5,7 +5,8 @@ from sqlalchemy import select
 
 from blog.domains import Manager as ManegerDomain, User as UserDomain, BasketItem as BasketItemDomain, Basket as BasketDomain
 from blog.models import User as UserModel, Item as ItemModel, Manager as ManagerModel, Basket as BasketModel, BasketItem as BasketItemModel
-from blog.schemas import ParamsUserModel, ParamsItemModel, AddItemModel, ParamsManagerModel, FullUser, ChangeItemModel, Item as ItemDomain
+from blog.schemas import ParamsUserModel, ParamsItemModel, AddItemModel, ParamsManagerModel, FullUser, ChangeItemModel, \
+    Item as ItemDomain, Item
 
 
 # class Repository(ABC):
@@ -204,7 +205,7 @@ class PostgresItemRepository:
             session.commit()
 
 
-    def get_all(self, filters: ParamsItemModel) -> list[ItemModel]:
+    def get_all(self, filters: ParamsItemModel) -> list[Item]:
         with self.SessionLocal() as session:
             stmt = select(ItemModel)
             if filters.id is not None:
